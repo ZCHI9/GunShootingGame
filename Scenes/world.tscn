@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cq6wp2bydtcy"]
+
+[ext_resource type="Script" uid="uid://hijwt8com4qv" path="res://Scripts/world.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://ds6mxgokjv2p3" path="res://Scenes/gun.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://bowf5qqls4uyv" path="res://Sprite-0002.png" id="2_5a7ea"]
+[ext_resource type="Texture2D" uid="uid://bsossgs22lm1e" path="res://Sprite-0001.png" id="3_8j60k"]
+[ext_resource type="Texture2D" uid="uid://cj7gi32axhnao" path="res://white damage.png" id="3_fo5ed"]
+
+[node name="World" type="Node2D" unique_id=684342652]
+script = ExtResource("1_8j60k")
+
+[node name="Gun" parent="." unique_id=1992784781 instance=ExtResource("1_f3sb7")]
+position = Vector2(576, 324)
+
+[node name="HUD" type="Control" parent="." unique_id=606894635]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WhiteHealthBar" type="TextureProgressBar" parent="HUD" unique_id=1680405317]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 69.0
+offset_bottom = 21.0
+scale = Vector2(3, 3)
+texture_over = ExtResource("2_5a7ea")
+texture_progress = ExtResource("3_fo5ed")
+
+[node name="GreenHealthBar" type="TextureProgressBar" parent="HUD" unique_id=1420028366]
+layout_mode = 1
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 69.0
+offset_bottom = 21.0
+scale = Vector2(3, 3)
+value = 100.0
+texture_over = ExtResource("2_5a7ea")
+texture_progress = ExtResource("3_8j60k")
