@@ -1,4 +1,4 @@
-class_name Gun extends Area2D
+class_name Gun extends Node2D
 
 @export var bullet_pos: Marker2D
 @onready var green_health_bar = get_node("/root/World/HUD/GreenHealthBar")
@@ -14,7 +14,6 @@ func _ready():
 	white_health_bar.value = 100
 
 func _physics_process(_delta):
-	print(white_health_bar.value)
 	look_at_mouse()
 	generate_bullet()
 
@@ -37,5 +36,10 @@ func damaged(amount):
 	await get_tree().create_timer(0.5).timeout
 	var tween = create_tween()
 	tween.tween_property(white_health_bar, "value", green_health_bar.value, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	if health == min_health:
+	if health <= min_health:
 		queue_free()
+
+
+func _on_hitbox_body_entered(body: Enemy) -> void:
+	damaged(randi_range(5, 15))
+	body.queue_free()

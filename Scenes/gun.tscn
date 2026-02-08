@@ -1,24 +1,27 @@
 [gd_scene format=3 uid="uid://ds6mxgokjv2p3"]
 
 [ext_resource type="Script" uid="uid://cgunfcu4krtp0" path="res://Scripts/gun.gd" id="1_k4teu"]
-[ext_resource type="Texture2D" uid="uid://d0i0177p1osqt" path="res://icon.svg" id="2_ft2q4"]
+[ext_resource type="Texture2D" uid="uid://dpv32pe6r543m" path="res://Assets/gun texture.png" id="2_oqrbh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
-size = Vector2(101, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6ynv"]
+size = Vector2(19, 12)
 
-[node name="Gun" type="Area2D" unique_id=1107011773 node_paths=PackedStringArray("bullet_pos")]
+[node name="Gun" type="Node2D" unique_id=457597078 node_paths=PackedStringArray("bullet_pos")]
+scale = Vector2(3, 3)
 script = ExtResource("1_k4teu")
 bullet_pos = NodePath("BulletPos")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1532712563]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-0.4999876, 0)
-scale = Vector2(0.7890627, 0.25000003)
-texture = ExtResource("2_ft2q4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480292100]
-position = Vector2(-0.5, 0)
-shape = SubResource("RectangleShape2D_fj7yv")
+texture = ExtResource("2_oqrbh")
+flip_h = true
 
 [node name="BulletPos" type="Marker2D" parent="." unique_id=1211517380]
-position = Vector2(50, 0)
+position = Vector2(9, -3)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=514555381]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=559750346]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_t6ynv")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

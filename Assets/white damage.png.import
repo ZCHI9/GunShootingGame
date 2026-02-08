@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj7gi32axhnao"
-path="res://.godot/imported/white damage.png-152f13557dadd089bd35a7e9a12a58ce.ctex"
+path="res://.godot/imported/white damage.png-abe78daf44698f86c0c04f696643fd53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://white damage.png"
-dest_files=["res://.godot/imported/white damage.png-152f13557dadd089bd35a7e9a12a58ce.ctex"]
+source_file="res://Assets/white damage.png"
+dest_files=["res://.godot/imported/white damage.png-abe78daf44698f86c0c04f696643fd53.ctex"]
 
 [params]
 

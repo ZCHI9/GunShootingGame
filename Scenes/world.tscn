@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://hijwt8com4qv" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="PackedScene" uid="uid://ds6mxgokjv2p3" path="res://Scenes/gun.tscn" id="1_f3sb7"]
-[ext_resource type="Texture2D" uid="uid://bowf5qqls4uyv" path="res://Sprite-0002.png" id="2_5a7ea"]
-[ext_resource type="Texture2D" uid="uid://bsossgs22lm1e" path="res://Sprite-0001.png" id="3_8j60k"]
-[ext_resource type="Texture2D" uid="uid://cj7gi32axhnao" path="res://white damage.png" id="3_fo5ed"]
+[ext_resource type="Texture2D" uid="uid://bowf5qqls4uyv" path="res://Assets/Sprite-0002.png" id="2_5a7ea"]
+[ext_resource type="Texture2D" uid="uid://bsossgs22lm1e" path="res://Assets/Sprite-0001.png" id="3_8j60k"]
+[ext_resource type="Texture2D" uid="uid://cj7gi32axhnao" path="res://Assets/white damage.png" id="3_fo5ed"]
 
-[node name="World" type="Node2D" unique_id=684342652]
+[node name="World" type="Node2D" unique_id=684342652 node_paths=PackedStringArray("enemy_spawn_timer")]
 script = ExtResource("1_8j60k")
+enemy_spawn_timer = NodePath("EnemySpawnTimer")
 
 [node name="Gun" parent="." unique_id=1992784781 instance=ExtResource("1_f3sb7")]
 position = Vector2(576, 324)
@@ -38,3 +39,9 @@ scale = Vector2(3, 3)
 value = 100.0
 texture_over = ExtResource("2_5a7ea")
 texture_progress = ExtResource("3_8j60k")
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=97584198]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+addons/shaker/plugin.cfg
+addons/shaker/plugin.gd
+addons/shaker/plugin.gd.uid
+addons/shaker/shaker.gd
+addons/shaker/shaker.gd.uid
+addons/shaker/shaker.svg
+addons/shaker/shaker.svg.import
+LICENSE
+project.godot
+Scripts/gun.gd
+shaker-plugin-gd4/LICENSE

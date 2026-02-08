@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dcuvy8wvxk8mg"]
+
+[ext_resource type="Script" uid="uid://bocwf1yqne8ah" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://davgjiajewqy5" path="res://Assets/ghost.png" id="1_hghv2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1f0kj"]
+size = Vector2(30, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afpow"]
+size = Vector2(32, 56)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1950335125]
+script = ExtResource("1_1f0kj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1991035830]
+scale = Vector2(3, 3)
+texture = ExtResource("1_hghv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1057794211]
+shape = SubResource("RectangleShape2D_1f0kj")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=616293967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2115574437]
+shape = SubResource("RectangleShape2D_afpow")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
